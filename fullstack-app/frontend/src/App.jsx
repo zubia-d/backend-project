@@ -7,7 +7,7 @@ function App() {
 
   // Fetch Tasks
   const fetchTasks = async () => {
-    const res = await axios.get("http://localhost:5000/tasks");
+    const res = await axios.get("/tasks")
     setTasks(res.data);
   };
 
@@ -18,14 +18,14 @@ function App() {
   // Add Task
   const addTask = async () => {
     if (!title) return;
-    await axios.post("http://localhost:5000/tasks", { title });
+    await axios.post("http://localhost:5001/tasks", { title });
     setTitle("");
     fetchTasks();
   };
 
   // Delete Task
   const deleteTask = async (id) => {
-    await axios.delete(`http://localhost:5000/tasks/${id}`);
+    await axios.delete(`http://localhost:5001/tasks/${id}`);
     fetchTasks();
   };
 
